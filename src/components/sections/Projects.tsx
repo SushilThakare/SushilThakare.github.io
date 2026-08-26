@@ -101,7 +101,7 @@ function ProjectCard({ project }: ProjectCardProps) {
         </p>
 
         {/* Read more link */}
-        <span className="mt-1 text-sm font-medium text-violet-400 group-hover:text-violet-300 transition-colors duration-150">
+        <span className="mt-1 text-sm font-medium text-slate-400 group-hover:text-slate-200 transition-colors duration-150">
           Read more →
         </span>
       </div>
@@ -133,13 +133,13 @@ export default function Projects() {
           {/* Left: label + heading + subheading */}
           <div className="flex flex-col gap-3 max-w-xl">
             {/* Section label badge */}
-            <div className="flex w-fit items-center rounded-full gap-2 py-1.5 px-3.5 border border-slate-700/50 bg-slate-900/40 backdrop-blur-sm select-none">
-              <svg className="size-4 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <div className="flex w-fit items-center rounded-full gap-2 py-1.5 px-3.5 border border-zinc-600/75 bg-zinc-950/25 select-none">
+              <svg className="size-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <polygon points="12 2 2 7 12 12 22 7 12 2" />
                 <polyline points="2 17 12 22 22 17" />
                 <polyline points="2 12 12 17 22 12" />
               </svg>
-              <span className="text-xs font-medium text-slate-300 tracking-wide uppercase">
+              <span className="text-sm text-slate-200">
                 Featured Projects
               </span>
             </div>
@@ -148,7 +148,7 @@ export default function Projects() {
             <h2 className="text-[clamp(1.75rem,5vw,2.75rem)] font-semibold leading-[1.15] tracking-tight text-slate-200">
               Selected{' '}
               <br />
-              <em className="not-italic text-violet-400">systems & ships</em>
+              <em className="not-italic text-slate-200">systems & ships</em>
             </h2>
 
             {/* Subheading */}
@@ -162,7 +162,7 @@ export default function Projects() {
             href="https://github.com/SushilThakare?tab=repositories"
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 self-start mt-1 text-sm font-medium text-slate-400 hover:text-violet-400 transition-colors duration-150"
+            className="shrink-0 self-start mt-1 text-sm font-medium text-slate-400 hover:text-slate-200 transition-colors duration-150"
           >
             View all projects →
           </a>

@@ -17,7 +17,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--size) * 0.04);
+  gap: calc(var(--size) * 0.02);
   perspective: 1000px;
 }
 

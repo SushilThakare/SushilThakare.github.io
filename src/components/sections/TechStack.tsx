@@ -63,13 +63,13 @@ export default function TechStack() {
         {/* 1. Badge/pill (top of section) */}
         <motion.div
           variants={itemVariants}
-          className="border border-slate-700/50 bg-slate-900/40 backdrop-blur-sm flex items-center gap-2 py-1.5 px-3.5 w-fit rounded-full select-none"
+          className="border border-zinc-600/75 bg-zinc-950/25 flex items-center gap-2 py-1.5 px-3.5 w-fit rounded-full select-none"
         >
-          <svg className="size-4 text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg className="size-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="16 18 22 12 16 6" />
             <polyline points="8 6 2 12 8 18" />
           </svg>
-          <span className="text-sm font-medium text-zinc-200">Tech stack</span>
+          <span className="text-sm text-slate-200">Tech stack</span>
         </motion.div>
 
         {/* 2. Marquee (horizontal) & 3. Edge fade gradients */}
@@ -87,7 +87,7 @@ export default function TechStack() {
                 {iconSet.map((icon, idx) => (
                   <div key={idx} className="flex items-center justify-center">
                     <svg
-                      className="size-8 md:size-12 text-slate-400 hover:text-violet-400 transition-colors duration-300 fill-current shrink-0"
+                      className="size-8 md:size-12 text-zinc-500 hover:text-zinc-300 transition-colors duration-300 fill-current shrink-0"
                       viewBox="0 0 24 24"
                       aria-label={icon.name}
                     >
@@ -100,8 +100,8 @@ export default function TechStack() {
           </div>
 
           {/* 3. Edge fade gradients */}
-          <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-slate-950 to-transparent pointer-events-none z-10" />
-          <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-slate-950 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-zinc-950 to-transparent pointer-events-none z-10" />
+          <div className="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-zinc-950 to-transparent pointer-events-none z-10" />
         </motion.div>
 
         {/* 4. Below the marquee */}

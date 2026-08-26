@@ -5,6 +5,7 @@ import TechStack from "./components/sections/TechStack";
 // import Experience from "./components/sections/Experience";
 import Projects from "./components/sections/Projects";
 import Footer from "./components/sections/Footer";
+import RayLight from "./components/RayLight";
 
 export default function App() {
   const { scrollYProgress } = useScroll();
@@ -16,15 +17,31 @@ export default function App() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 transition-colors duration-300">
+    <div className="min-h-screen bg-zinc-950 text-white transition-colors duration-300">
       {/* Top Scroll Progress Bar */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-[3px] bg-violet-400 origin-left z-[100]"
         style={{ scaleX }}
       />
 
+      {/* Ambient RayLight Background Blobs */}
+      <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
+        <RayLight
+          className="h-[267px] w-[1192px] -rotate-[20deg] opacity-40 -top-[252px] left-[100px]"
+        />
+        <RayLight
+          className="h-[276px] w-[1192px] -rotate-[32deg] opacity-25 -top-[200px] left-[240px]"
+        />
+        <RayLight
+          className="h-[388px] w-[1758px] rotate-[40deg] opacity-80 -left-[200px] -top-[440px]"
+        />
+        <RayLight
+          className="h-[492px] w-[1192px] -rotate-[32deg] opacity-75 -top-[280px] left-[960px]"
+        />
+      </div>
+
       {/* Main Content Area: Stacked Sections */}
-      <main className="mx-auto max-w-4xl px-6 flex flex-col">
+      <main className="relative z-[1] mx-auto max-w-4xl px-6 flex flex-col">
         <Hero />
         <TechStack />
         <Projects />

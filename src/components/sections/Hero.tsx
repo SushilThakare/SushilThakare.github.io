@@ -150,7 +150,7 @@ export default function Hero({
       >
         {/* Status Badge */}
         <motion.div variants={itemVariants}>
-          <div className="flex w-fit items-center rounded-full gap-3 py-1.5 pl-3 pr-4 border border-zinc-700/50 bg-slate-900/40 backdrop-blur-sm">
+          <div className="flex w-fit items-center rounded-full gap-3 py-1.5 pl-3 pr-4 border border-zinc-600/75 bg-zinc-950/25">
             <div className="relative size-3">
               {isAvailable && (
                 <div className="absolute size-full animate-ping rounded-full bg-green-400 opacity-65"></div>
@@ -170,10 +170,10 @@ export default function Hero({
 
         {/* Large Heading */}
         <motion.div variants={itemVariants}>
-          <h1 className="text-[clamp(2.25rem,6.5vw,3.75rem)] font-medium leading-[1.1] tracking-tight text-slate-300">
-            Hi, I’m <span className="text-white font-semibold">{name}</span>.
+          <h1 className="text-[clamp(2rem,7vw,3rem)] font-medium leading-[1.05] tracking-tight text-white">
+            Hi, I'm {name}.
             <br />
-            I engineer <span className="text-violet-500 font-semibold dark:text-violet-400">web applications & AI systems</span>.
+            I engineer web applications & AI systems.
           </h1>
         </motion.div>
 

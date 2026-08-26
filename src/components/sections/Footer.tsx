@@ -125,19 +125,19 @@ export default function Footer() {
           {/* Header & CTA Block */}
           <motion.div variants={itemVariants} className="flex flex-col gap-4 text-center md:text-left items-center md:items-start">
             {/* Top pill badge */}
-            <div className="flex w-fit items-center rounded-full gap-2 py-1.5 px-3.5 border border-slate-700/50 bg-slate-900/40 backdrop-blur-sm select-none">
+            <div className="flex w-fit items-center rounded-full gap-2 py-1.5 px-3.5 border border-zinc-600/75 bg-zinc-950/25 select-none">
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-500"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
               </span>
-              <span className="text-xs font-medium text-slate-300 tracking-wide uppercase">
+              <span className="text-sm text-slate-200">
                 Get In Touch
               </span>
             </div>
 
             {/* Large Heading */}
             <h2 className="text-[clamp(1.85rem,5vw,3rem)] font-semibold leading-[1.15] tracking-tight text-slate-100">
-              Let’s create something <span className="text-violet-400">extraordinary</span>.
+              Let’s create something <span className="text-slate-100">extraordinary</span>.
             </h2>
 
             {/* Subtitle */}
@@ -149,9 +149,9 @@ export default function Footer() {
           {/* Interactive Contact Cards Grid */}
           <motion.div variants={itemVariants} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {/* 1. Email Card (Interactive Copy + Mailto) */}
-            <div className="group relative flex flex-col justify-between p-5 rounded-xl bg-white/5 border border-white/10 hover:border-violet-500/40 transition-all duration-200">
+            <div className="group relative flex flex-col justify-between p-5 rounded-xl bg-white/5 border border-white/10 hover:border-zinc-600 transition-all duration-200">
               <div className="flex items-start justify-between">
-                <div className="p-2.5 rounded-lg bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                <div className="p-2.5 rounded-lg bg-white/5 text-slate-300 border border-white/10">
                   <MailIcon size={20} />
                 </div>
                 <button
@@ -173,7 +173,7 @@ export default function Footer() {
                 <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Email</span>
                 <a
                   href={`mailto:${EMAIL_ADDRESS}`}
-                  className="block text-base font-medium text-slate-200 hover:text-violet-300 transition-colors mt-0.5 truncate"
+                  className="block text-base font-medium text-slate-200 hover:text-slate-100 transition-colors mt-0.5 truncate"
                 >
                   {EMAIL_ADDRESS}
                 </a>
@@ -186,18 +186,18 @@ export default function Footer() {
               href="https://linkedin.com/in/sushilthakare"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between p-5 rounded-xl bg-white/5 border border-white/10 hover:border-violet-500/40 transition-all duration-200"
+              className="group flex flex-col justify-between p-5 rounded-xl bg-white/5 border border-white/10 hover:border-zinc-600 transition-all duration-200"
             >
               <div className="flex items-start justify-between">
-                <div className="p-2.5 rounded-lg bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                <div className="p-2.5 rounded-lg bg-white/5 text-slate-300 border border-white/10">
                   <LinkedInIcon size={20} />
                 </div>
-                <ArrowUpRight size={18} className="text-slate-400 group-hover:text-violet-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight size={18} className="text-slate-400 group-hover:text-slate-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>
 
               <div className="mt-6">
                 <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">LinkedIn</span>
-                <div className="text-base font-medium text-slate-200 group-hover:text-violet-300 transition-colors mt-0.5">
+                <div className="text-base font-medium text-slate-200 group-hover:text-slate-100 transition-colors mt-0.5">
                   sushilthakare
                 </div>
                 <p className="text-xs text-slate-400 mt-1">Let’s connect professionally</p>
@@ -209,18 +209,18 @@ export default function Footer() {
               href="https://github.com/SushilThakare"
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col justify-between p-5 rounded-xl bg-white/5 border border-white/10 hover:border-violet-500/40 transition-all duration-200"
+              className="group flex flex-col justify-between p-5 rounded-xl bg-white/5 border border-white/10 hover:border-zinc-600 transition-all duration-200"
             >
               <div className="flex items-start justify-between">
-                <div className="p-2.5 rounded-lg bg-violet-500/10 text-violet-400 border border-violet-500/20">
+                <div className="p-2.5 rounded-lg bg-white/5 text-slate-300 border border-white/10">
                   <GitHubIcon size={20} />
                 </div>
-                <ArrowUpRight size={18} className="text-slate-400 group-hover:text-violet-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                <ArrowUpRight size={18} className="text-slate-400 group-hover:text-slate-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </div>
 
               <div className="mt-6">
                 <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">GitHub</span>
-                <div className="text-base font-medium text-slate-200 group-hover:text-violet-300 transition-colors mt-0.5">
+                <div className="text-base font-medium text-slate-200 group-hover:text-slate-100 transition-colors mt-0.5">
                   SushilThakare
                 </div>
                 <p className="text-xs text-slate-400 mt-1">Explore my open-source code</p>
@@ -228,9 +228,9 @@ export default function Footer() {
             </a>
 
             {/* 4. Location & Availability Card */}
-            <div className="group relative flex flex-col justify-between p-5 rounded-xl bg-white/5 border border-white/10 hover:border-violet-500/40 transition-all duration-200">
+            <div className="group relative flex flex-col justify-between p-5 rounded-xl bg-white/5 border border-white/10 hover:border-zinc-600 transition-all duration-200">
               <div className="flex items-start justify-between">
-                <div className="p-2.5 rounded-lg bg-violet-500/10 text-violet-400 border border-violet-500/20 group-hover:text-violet-300 transition-colors">
+                <div className="p-2.5 rounded-lg bg-white/5 text-slate-300 border border-white/10 group-hover:text-slate-200 transition-colors">
                   <GlobeIcon size={20} />
                 </div>
                 <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/60 border border-slate-700/60">
@@ -244,7 +244,7 @@ export default function Footer() {
 
               <div className="mt-6">
                 <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Location & Status</span>
-                <div className="text-base font-medium text-slate-200 group-hover:text-violet-300 transition-colors mt-0.5">
+                <div className="text-base font-medium text-slate-200 group-hover:text-slate-100 transition-colors mt-0.5">
                   Pune, India <span className="text-xs text-slate-400 font-normal font-mono">(IST)</span>
                 </div>
                 <p className="text-xs text-slate-400 mt-1">
@@ -261,7 +261,7 @@ export default function Footer() {
           >
             <button
               onClick={scrollToTop}
-              className="flex items-center gap-1.5 text-slate-400 hover:text-violet-300 transition-colors cursor-pointer group"
+              className="flex items-center gap-1.5 text-slate-400 hover:text-slate-200 transition-colors cursor-pointer group"
             >
               <span>Back to top</span>
               <ArrowUp size={14} className="group-hover:-translate-y-0.5 transition-transform" />
