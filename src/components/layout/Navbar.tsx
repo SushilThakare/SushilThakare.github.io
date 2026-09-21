@@ -5,8 +5,11 @@ interface NavbarProps {
 }
 
 const navItems = [
-  { id: "home", label: "Home" },
+  { id: "home",     label: "Home" },
+  { id: "about",    label: "About" },
+  { id: "skills",   label: "Skills" },
   { id: "projects", label: "Projects" },
+  { id: "contact",  label: "Contact" },
 ];
 
 export default function Navbar({ activeSection }: NavbarProps) {
@@ -19,31 +22,31 @@ export default function Navbar({ activeSection }: NavbarProps) {
   };
 
   return (
-    <nav>
-      <ul className="flex items-center gap-5 sm:gap-8 text-[10px] sm:text-xs font-bold tracking-widest uppercase">
+    <nav aria-label="Site navigation">
+      <ul className="flex items-center gap-5 sm:gap-7 text-sm">
         {navItems.map((item) => {
-          const isActive =
-            activeSection === item.id ||
-            (item.id === "home" && activeSection === "tech-stack");
+          const isActive = activeSection === item.id;
           return (
             <li key={item.id}>
               <a
                 href={`#${item.id}`}
                 onClick={(e) => handleClick(e, item.id)}
+                aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "group relative py-2 transition-all duration-300 block select-none",
+                  "relative py-1 transition-colors duration-200 block select-none font-medium",
                   isActive
-                    ? "text-violet-400"
-                    : "text-zinc-400 hover:text-zinc-100"
+                    ? "text-[var(--color-accent)]"
+                    : "text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
                 )}
               >
-                <span>{item.label}</span>
-                {/* Horizontal sliding indicator line */}
+                {item.label}
                 <span
                   className={cn(
-                    "absolute bottom-0 left-0 h-[2px] bg-violet-400 transition-all duration-300",
-                    isActive ? "w-full" : "w-0 group-hover:w-full"
+                    "absolute bottom-0 left-0 h-px transition-all duration-200",
+                    "bg-[var(--color-accent)]",
+                    isActive ? "w-full" : "w-0"
                   )}
+                  aria-hidden="true"
                 />
               </a>
             </li>

@@ -1,175 +1,201 @@
-import { motion } from 'framer-motion'
-import { cn } from '../../lib/utils'
-import { projects } from '../../data/projects'
-import type { Project } from '../../data/projects'
+import { motion, useReducedMotion } from "framer-motion";
+import { projects } from "../../data/projects";
+import type { Project } from "../../data/projects";
+import SectionLabel from "../ui/SectionLabel";
 
-// ---------------------------------------------------------------------------
-// Animation variants
-// ---------------------------------------------------------------------------
+// ─── Icons ───────────────────────────────────────────────────────────────────
 
-const sectionVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.6,
-      ease: 'easeOut' as const,
-      staggerChildren: 0.1,
+const ExternalLinkIcon = () => (
+  <svg
+    aria-hidden="true"
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="shrink-0"
+  >
+    <path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+  </svg>
+);
+
+const GithubIcon = () => (
+  <svg
+    aria-hidden="true"
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.75}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="shrink-0"
+  >
+    <path d="M10 20.568c-3.429 1.157-6.286 0-8-3.568" />
+    <path d="M10 22v-3.242c0-.598.184-1.118.48-1.588.204-.322.064-.78-.303-.88C7.134 15.452 5 14.107 5 9.645c0-1.16.38-2.25 1.048-3.2.166-.236.25-.354.27-.46.02-.108-.015-.247-.085-.527-.283-1.136-.264-2.343.16-3.43 0 0 .877-.287 2.874.96.456.285.684.428.885.46s.469-.035 1.005-.169A9.5 9.5 0 0 1 13.5 3a9.6 9.6 0 0 1 2.343.28c.536.134.805.2 1.006.169.2-.032.428-.175.884-.46 1.997-1.247 2.874-.96 2.874-.96.424 1.087.443 2.294.16 3.43-.07.28-.104.42-.084.526s.103.225.269.461c.668.95 1.048 2.04 1.048 3.2 0 4.462-2.134 5.807-5.177 6.643-.367.101-.507.559-.303.88.296.47.48.99.48 1.589V22" />
+  </svg>
+);
+
+// ─── ProjectRow ───────────────────────────────────────────────────────────────
+
+interface ProjectRowProps {
+  project: Project;
+  index: number;
+  shouldReduce: boolean;
+}
+
+function ProjectRow({ project, index, shouldReduce }: ProjectRowProps) {
+  const rowVariant = {
+    hidden:  { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: shouldReduce ? 0 : 0.35,
+        ease: "easeOut" as const,
+        delay: shouldReduce ? 0 : index * 0.07,
+      },
     },
-  },
-}
+  };
 
-const headingVariants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.4, ease: 'easeOut' as const },
-  },
-}
-
-const gridVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-}
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.4, ease: 'easeOut' as const },
-  },
-}
-
-// ---------------------------------------------------------------------------
-// ProjectCard
-// ---------------------------------------------------------------------------
-
-interface ProjectCardProps {
-  project: Project
-}
-
-function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <motion.a
-      // TODO: swap href for project.link once real URLs are added
-      href={project.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      variants={cardVariants}
-    whileHover={{ y: -4, scale: 1.01, transition: { duration: 0.2, ease: 'easeOut' } }}
-      className={cn(
-        'group flex flex-col rounded-xl overflow-hidden',
-        'bg-white/5 border border-white/10',
-        'hover:border-white/20',
-        'transition-colors duration-200',
-      )}
+    <motion.article
+      variants={rowVariant}
+      className="group grid grid-cols-1 md:grid-cols-[3rem_1fr] gap-4 md:gap-8 py-8 border-b border-[var(--color-border)] last:border-0"
     >
-      {/* Project image — 16:9 aspect ratio */}
-      <div className="w-full aspect-video overflow-hidden rounded-t-xl">
-        <img
-          // TODO: swap src for real project image (e.g. import stayifyImg from '../../assets/projects/stayify.png')
-          src={project.image}
-          alt={project.title}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-        />
+      {/* Index number */}
+      <div className="hidden md:block">
+        <span className="font-mono text-sm text-[var(--color-text-muted)] select-none tabular-nums">
+          {String(index + 1).padStart(2, "0")}
+        </span>
       </div>
 
-      {/* Card body */}
-      <div className="flex flex-col flex-1 gap-2.5 p-5">
-        {/* Year badge */}
-        <span className="w-fit rounded-full px-2.5 py-0.5 text-xs font-medium text-slate-400 bg-white/5 border border-white/10 select-none">
-          {project.year}
-        </span>
+      {/* Content */}
+      <div className="flex flex-col gap-4">
+        {/* Top row: title + year + links */}
+        <div className="flex items-start justify-between gap-4 flex-wrap">
+          <div className="flex items-center gap-3 flex-wrap">
+            <h3 className="text-lg font-semibold text-[var(--color-text-primary)] group-hover:text-[var(--color-accent)] transition-colors duration-200">
+              {project.title}
+            </h3>
+            <span className="font-mono text-xs text-[var(--color-text-muted)] select-none">
+              {project.year}
+            </span>
+          </div>
 
-        {/* Title */}
-        <h3 className="text-base font-semibold text-slate-200 leading-snug">
-          {project.title}
-        </h3>
+          {/* Links */}
+          <div className="flex items-center gap-3 shrink-0">
+            {project.live && project.live !== "#" && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors duration-200 py-1"
+                aria-label={`${project.title} live demo`}
+              >
+                <ExternalLinkIcon />
+                Live
+              </a>
+            )}
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-accent)] transition-colors duration-200 py-1"
+              aria-label={`${project.title} on GitHub`}
+            >
+              <GithubIcon />
+              Code
+            </a>
+          </div>
+        </div>
 
-        {/* Description */}
-        <p className="text-sm text-slate-400 leading-relaxed flex-1">
+        {/* Outcome — the one line that matters to recruiters */}
+        <p className="text-sm font-medium text-[var(--color-text-secondary)] leading-relaxed">
+          {project.outcome}
+        </p>
+
+        {/* Full description */}
+        <p className="text-sm text-[var(--color-text-muted)] leading-relaxed">
           {project.description}
         </p>
 
-        {/* Read more link */}
-        <span className="mt-1 text-sm font-medium text-violet-400 group-hover:text-violet-300 transition-colors duration-150">
-          Read more →
-        </span>
+        {/* Tech chips */}
+        <div className="flex flex-wrap gap-1.5 pt-1">
+          {project.tech.map((t) => (
+            <span
+              key={t}
+              className="inline-flex px-2.5 py-0.5 rounded text-[11px] font-mono font-medium border border-[var(--color-border)] text-[var(--color-text-muted)] bg-[var(--color-surface)] select-none"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
       </div>
-    </motion.a>
-  )
+    </motion.article>
+  );
 }
 
-// ---------------------------------------------------------------------------
-// Projects section
-// ---------------------------------------------------------------------------
+// ─── Projects section ─────────────────────────────────────────────────────────
 
 export default function Projects() {
+  const shouldReduce = useReducedMotion();
+
+  const containerVariant = {
+    hidden:   { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: shouldReduce ? 0 : 0.07,
+      },
+    },
+  };
+
   return (
-    <motion.section
-      id="projects"
-      variants={sectionVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
-      className="py-8 md:py-12"
-    >
-      {/* ---- Header block ---- */}
-      <motion.div
-        variants={headingVariants}
-        className="flex flex-col gap-5 mb-12"
-      >
-        {/* Top row: heading block (left) + view-all link (right) */}
-        <div className="flex items-start justify-between gap-6 flex-wrap">
-          {/* Left: label + heading + subheading */}
-          <div className="flex flex-col gap-3 max-w-xl">
-            {/* Section label */}
-            <span className="text-xs font-semibold uppercase tracking-widest text-slate-500 select-none">
-              Projects
-            </span>
-
-            {/* Large heading */}
-            <h2 className="text-[clamp(1.75rem,5vw,2.75rem)] font-semibold leading-[1.15] tracking-tight text-slate-200">
-              Milestones in the{' '}
-              <br />
-              <em className="not-italic text-violet-400">learning journey</em>
+    <section id="projects" className="py-16 md:py-24">
+      <div className="flex flex-col gap-10">
+        {/* Header */}
+        <div className="flex items-end justify-between gap-4 flex-wrap">
+          <div className="flex flex-col gap-3">
+            <SectionLabel>projects</SectionLabel>
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-text-primary)]">
+              Things I've built
             </h2>
-
-            {/* Subheading */}
-            <p className="text-sm text-slate-400 leading-relaxed">
-              A curated collection of things I've built along the way.
-              <br />
-              Each project taught me something new — about code and beyond.
+            <p className="text-[var(--color-text-secondary)] max-w-[52ch] leading-relaxed text-sm">
+              Each project solved a real problem and taught me something concrete.
             </p>
           </div>
-
-          {/* Right: view all link */}
-          {/* TODO: swap href with a real /projects route once it exists */}
           <a
-            href="#"
-            className="shrink-0 self-start mt-1 text-sm font-medium text-slate-400 hover:text-violet-400 transition-colors duration-150"
+            href="https://github.com/SushilThakare"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm text-[var(--color-text-muted)] hover:text-[var(--color-accent)] transition-colors duration-200 shrink-0 mb-1"
           >
-            View all projects →
+            All on GitHub →
           </a>
         </div>
-      </motion.div>
 
-      {/* ---- 2-column grid of project cards ---- */}
-      <motion.div
-        variants={gridVariants}
-        className="grid grid-cols-1 sm:grid-cols-2 gap-5"
-      >
-        {projects.map((project) => (
-          <ProjectCard key={project.title} project={project} />
-        ))}
-      </motion.div>
-    </motion.section>
-  )
+        {/* Project list */}
+        <motion.div
+          variants={containerVariant}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+          className="flex flex-col"
+        >
+          {projects.map((project, i) => (
+            <ProjectRow
+              key={project.title}
+              project={project}
+              index={i}
+              shouldReduce={shouldReduce ?? false}
+            />
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
 }
