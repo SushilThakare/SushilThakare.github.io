@@ -1,46 +1,68 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { profile } from "../../data/profile";
-import SplitRise from "../motion/SplitRise";
-import ContourCanvas from "../visuals/ContourCanvas";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
 import { GitHubIcon } from "../Icons";
+import RidgeLineCanvas from "../visuals/RidgeLineCanvas";
+
+const ROTATING_LINES = [
+  "Backend engineer building reliable APIs.",
+  "Full-stack engineer building thoughtful products.",
+] as const;
 
 export default function Hero() {
-  const reduce = useReducedMotion();
+  const reducedMotion = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const visibleIndex = reducedMotion ? 0 : activeIndex;
+
+  useEffect(() => {
+    if (reducedMotion) return;
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % ROTATING_LINES.length);
+    }, 3600);
+
+    return () => window.clearInterval(intervalId);
+  }, [reducedMotion]);
 
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="hero__canvas" aria-hidden="true">
-        <ContourCanvas />
-      </div>
+    <section id="top" className="hero" aria-labelledby="hero-title">
+      <RidgeLineCanvas className="hero__canvas" />
 
       <div className="wrap hero__inner">
-        <h1 id="hero-title" className="hero__name" aria-label={profile.name}>
-          <span className="hero__line">
-            <SplitRise text={profile.firstName} delay={0.12} stagger={0.055} />
-          </span>{" "}
-          <span className="hero__line hero__line--indent">
-            <SplitRise text={profile.lastName} delay={0.32} stagger={0.055} />
-          </span>
+        <h1 id="hero-title" className="hero__name">
+          <span className="hero__line">Sushil</span>{" "}
+          <span className="hero__line hero__line--indent">Thakare</span>
         </h1>
 
-        <motion.div
-          className="hero__bottom"
-          initial={reduce ? false : { opacity: 1, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={
-            reduce
-              ? { duration: 0 }
-              : { duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }
-          }
-        >
+        <div className="hero__bottom">
           <div className="hero__meta">
-            <p className="hero__role">
-              <span>{profile.role}</span>
-              <span className="hero__sep" aria-hidden="true" />
-              <span>{profile.shortRole}</span>
-            </p>
+            <div className="hero__intro">
+              <h2 className="hero__discipline">
+                <span className="sr-only">
+                  Backend and full-stack engineer building reliable software.
+                </span>
+                <span className="hero__rotator" aria-hidden="true">
+                  {ROTATING_LINES.map((line, index) => (
+                    <span
+                      key={line}
+                      className="hero__rotator-line"
+                      data-active={index === visibleIndex ? "true" : "false"}
+                    >
+                      {line}
+                    </span>
+                  ))}
+                </span>
+              </h2>
+
+              <p className="hero__positioning">
+                I&apos;m Sushil — a third-year Computer Science student building
+                in the JavaScript ecosystem. I care about clean APIs, fast
+                interfaces, and shipping things that actually work.
+              </p>
+            </div>
+
             <div className="hero__actions">
               <Link to="/#work" className="pill pill--solid">
                 See the work
@@ -59,16 +81,15 @@ export default function Hero() {
           </div>
 
           <a className="hero__talk" href={`mailto:${profile.email}`}>
-            <span className="hero__talk-label">
-              <span className="status-dot" aria-hidden="true" />
-              {profile.status}
+            <span className="hero__talk-circle" aria-hidden="true">
+              <ArrowUpRight />
             </span>
-            <span className="hero__talk-action">
-              Let&apos;s talk
-              <ArrowUpRight aria-hidden="true" />
+            <span className="hero__talk-text">
+              <span className="hero__talk-label">{profile.status}</span>
+              <span className="hero__talk-action">Let&apos;s talk</span>
             </span>
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

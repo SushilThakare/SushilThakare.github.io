@@ -12,9 +12,6 @@ export default function Footer() {
         <p className="site-footer__copy">
           © {new Date().getFullYear()} Sushil Thakare
         </p>
-        <p className="site-footer__credit">
-          Built with React, TypeScript &amp; Tailwind CSS
-        </p>
         <button type="button" className="footer-top" onClick={backToTop}>
           Back to top
           <ArrowUp aria-hidden="true" />
