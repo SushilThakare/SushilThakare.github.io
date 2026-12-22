@@ -1,36 +1,59 @@
-import { motion, useScroll, useSpring } from "framer-motion";
-import Hero from "./components/sections/Hero";
-import TechStack from "./components/sections/TechStack";
-// import About from "./components/sections/About";
-// import Experience from "./components/sections/Experience";
-import Projects from "./components/sections/Projects";
-import Footer from "./components/sections/Footer";
+import { useEffect } from "react";
+import { Route, Routes, useLocation } from "react-router-dom";
+import Header from "./components/layout/Header";
+import Home from "./pages/Home";
+import CaseStudy from "./pages/CaseStudy";
+import NotFound from "./pages/NotFound";
+
+function ScrollManager() {
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      let secondFrame = 0;
+      const firstFrame = window.requestAnimationFrame(() => {
+        secondFrame = window.requestAnimationFrame(() => {
+          const id = decodeURIComponent(location.hash.slice(1));
+          const target = document.getElementById(id);
+          if (!target) return;
+          const reduce = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          target.scrollIntoView({
+            behavior: reduce ? "auto" : "smooth",
+            block: "start",
+          });
+        });
+      });
+
+      return () => {
+        window.cancelAnimationFrame(firstFrame);
+        window.cancelAnimationFrame(secondFrame);
+      };
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [location.pathname, location.hash, location.key]);
+
+  return null;
+}
 
 export default function App() {
-  const { scrollYProgress } = useScroll();
-  
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001,
-  });
-
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 transition-colors duration-300">
-      {/* Top Scroll Progress Bar */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-[3px] bg-violet-400 origin-left z-[100]"
-        style={{ scaleX }}
-      />
-
-      {/* Main Content Area: Stacked Sections */}
-      <main className="mx-auto max-w-4xl px-6 flex flex-col">
-        <Hero />
-        <TechStack />
-        <Projects />
-        <Footer />
-      </main>
+    <div className="site">
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
+      <div className="rails" aria-hidden="true">
+        <div className="rails__inner" />
+      </div>
+      <ScrollManager />
+      <Header />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/work/:slug" element={<CaseStudy />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
     </div>
   );
 }
-
